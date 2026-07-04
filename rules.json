@@ -1,0 +1,66 @@
+[
+    {
+        "id": 1,
+        "priority": 1,
+        "action": {
+            "type": "modifyHeaders",
+            "requestHeaders": [
+                {
+                    "header": "Accept-Language",
+                    "operation": "set",
+                    "value": "en-US,en;q=0.9"
+                },
+                {
+                    "header": "User-Agent",
+                    "operation": "set",
+                    "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                },
+                {
+                    "header": "Sec-CH-UA",
+                    "operation": "set",
+                    "value": "\"Not_A Brand\";v=\"8\", \"Chromium\";v=\"120\", \"Google Chrome\";v=\"120\""
+                },
+                {
+                    "header": "Sec-CH-UA-Platform",
+                    "operation": "set",
+                    "value": "\"Windows\""
+                },
+                {
+                    "header": "Sec-CH-UA-Mobile",
+                    "operation": "set",
+                    "value": "?0"
+                }
+            ]
+        },
+        "condition": {
+            "urlFilter": "https://claude.ai/*",
+            "resourceTypes": [
+                "main_frame",
+                "sub_frame",
+                "xmlhttprequest",
+                "websocket"
+            ]
+        }
+    },
+    {
+        "id": 2,
+        "priority": 1,
+        "action": {
+            "type": "modifyHeaders",
+            "responseHeaders": [
+                {
+                    "header": "Content-Language",
+                    "operation": "set",
+                    "value": "en-US"
+                }
+            ]
+        },
+        "condition": {
+            "urlFilter": "https://claude.ai/*",
+            "resourceTypes": [
+                "main_frame",
+                "sub_frame"
+            ]
+        }
+    }
+]

@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Unshackle",
+  "version": "2.1.0",
+  "description": "Spoofs TimeZone, Language, Location, and Browser Fingerprint for claude.ai only.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "geolocation",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://*.claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://*.claude.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "spoof-engine.js"
+      ],
+      "matches": [
+        "https://claude.ai/*"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "Claude Unshackle"
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}
